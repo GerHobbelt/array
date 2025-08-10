@@ -106,7 +106,8 @@ namespace boost {
         // operator[]
         BOOST_CXX14_CONSTEXPR reference operator[](size_type i)
         {
-            return BOOST_ASSERT_MSG( i < N, "out of range" ), elems[i];
+			BOOST_ASSERT_MSG(i < N, "out of range");
+			return elems[i];
         }
 
 #if !BOOST_WORKAROUND(BOOST_GCC, < 50000)
@@ -114,7 +115,8 @@ namespace boost {
 #endif
         const_reference operator[](size_type i) const
         {
-            return BOOST_ASSERT_MSG( i < N, "out of range" ), elems[i];
+			BOOST_ASSERT_MSG(i < N, "out of range");
+			return elems[i];
         }
 
         // at() with range check
